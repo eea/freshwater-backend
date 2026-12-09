@@ -1,6 +1,12 @@
 # Changelog
 
 
+## [6.1.6-5](https://github.com/eea/freshwater-backend/releases/tag/6.1.6-5) - 2026-12-09T13:58:25Z
+
+### Internal
+
+- chore: add release_docker.yml - [Laszlo Cseh -  [`020df81`](https://github.com/eea/freshwater-backend/commit/020df8115da9182822247cbf8bb5938b61e6ae47)]
+
 ## [6.1.6-4](https://github.com/eea/freshwater-backend/releases/tag/6.1.6-4) - 2026-11-12T00:34:06Z
 
 ### Plone
