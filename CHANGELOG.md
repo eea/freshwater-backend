@@ -1,6 +1,35 @@
 # Changelog
 
 
+## [6.1.6-6](https://github.com/eea/freshwater-backend/releases/tag/6.1.6-6) - 2026-12-15T14:38:41Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.6-2 ~ 6.1.6-3 
+
+##### eeacms/plone-backend:[6.1.6-3](https://github.com/eea/plone-backend/releases/tag/6.1.6-3)
+###### Internal
+
+- ci(jenkins): build, test and push plone-backend image to Docker Hub from Jenkins
+
+On master push eeacms/plone-backend:latest, on tag builds push the git tag,
+only after the tests pass. - [valentinab25 - [`627f99c`](https://github.com/eea/plone-backend/commit/627f99c9670813c5c7da9e77f9cd34de414d2a02)]
+
+### Internal
+
+- ci(jenkins): build, test and push freshwater-backend image to Docker Hub from Jenkins
+
+On master push eeacms/freshwater-backend:latest, on tag builds push the git tag,
+only after the tests pass. - [valentinab25 -  [`c770e56`](https://github.com/eea/freshwater-backend/commit/c770e5681768965a9742dc60802a0c3a09028730)]
+- ci(jenkins): build and push freshwater-backend-devel image from Jenkins
+
+On master, right after eeacms/freshwater-backend:latest is pushed and while it is
+still on the node, build develop/ and push eeacms/freshwater-backend-devel:latest. - [valentinab25 -  [`a8e6b43`](https://github.com/eea/freshwater-backend/commit/a8e6b43f1560693dc9b96836d63cca950ea7a72c)]
+- fix(develop): build devel image from eeacms/freshwater-backend:latest
+
+It was pinned to eeacms/plone-backend:6.1.3-13, so the devel image
+missed the freshwater add-ons and an up-to-date Plone. - [valentinab25 -  [`ff71e57`](https://github.com/eea/freshwater-backend/commit/ff71e57d612576569ea477fbd979dab0b627a5df)]
+
 ## [6.1.6-5](https://github.com/eea/freshwater-backend/releases/tag/6.1.6-5) - 2026-12-09T13:58:25Z
 
 ### Internal
