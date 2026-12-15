@@ -40,9 +40,16 @@ pipeline {
                 sh "docker tag ${IMAGE_NAME}:${TAG} ${IMAGE_NAME}:${pushTag}"
                 docker.withRegistry('', 'eeajenkins') {
                   docker.image("${IMAGE_NAME}:${pushTag}").push()
+                  if (pushTag == 'latest') {
+                    // develop/Dockerfile builds FROM ${IMAGE_NAME}:latest, already local here, so no pull
+                    docker.build("${IMAGE_NAME}-devel:${TAG}", "develop/").push('latest')
+                  }
                 }
               }
             } finally {
+              if (pushTag == 'latest') {
+                sh script: "docker rmi ${IMAGE_NAME}-devel:${TAG} ${IMAGE_NAME}-devel:latest", returnStatus: true
+              }
               if (pushTag) {
                 sh script: "docker rmi ${IMAGE_NAME}:${pushTag}", returnStatus: true
               }
