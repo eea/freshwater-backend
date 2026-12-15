@@ -1,6 +1,43 @@
 # Changelog
 
 
+## [6.1.7-1](https://github.com/eea/freshwater-backend/releases/tag/6.1.7-1) - 2026-12-15T16:04:56Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.6-3 ~ 6.1.7-1 
+
+##### eeacms/plone-backend:[6.1.7-1](https://github.com/eea/plone-backend/releases/tag/6.1.7-1)
+###### Plone
+
+###### Upgrade 6.1.6 ~ 6.1.7 
+
+* Plone [6.1.7](https://plone.org/download/releases/6.1.7)
+
+###### Internal
+
+- Upgrade Plone backend to 6.1.7
+
+Base image plone/plone-backend:6.1.7, fixing the 20261215 security
+advisories. Verified on the built image: Products.CMFPlone 6.1.7,
+Products.CMFEditions 4.0.8, Products.CMFDiffTool 4.0.6, AccessControl 7.9.
+
+Full container test suite: 11/11 passed on the built image. - [Alin Voinea - [`8be5647`](https://github.com/eea/plone-backend/commit/8be5647b877122a3cb9646e60c710f04e9b49546)]
+
+### Dependency updates
+
+#### Removed packages
+
+##### [eea.api.visualizationutils](https://pypi.org/project/eea.api.visualizationutils/#changelog): 1.4
+
+##### [freshwater.content](https://pypi.org/project/freshwater.content/#changelog): 5.2
+
+### Internal
+
+- Change package sources to GitHub links
+
+Updated package sources to use GitHub links for freshwater.content and visualizationutils. - [Laszlo Cseh -  [`ee63818`](https://github.com/eea/freshwater-backend/commit/ee638185aba4834efd9b3ff213a09be5185c6414)]
+
 ## [6.1.6-6](https://github.com/eea/freshwater-backend/releases/tag/6.1.6-6) - 2026-12-15T14:38:41Z
 
 ### Plone
