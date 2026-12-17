@@ -3,7 +3,7 @@ freshwater.content @ git+https://github.com/eea/freshwater.content.git@master
 eea.volto.policy==14.3
 eea.coremetadata==6.5
 eea.api.glossary==1.7
-eea.api.dataconnector==13.0
+eea.api.dataconnector @ git+https://github.com/eea/eea.api.dataconnector.git@feature-310349-entity-resolver#egg=eea.api.dataconnector
 eea.plotly==2.5
 eea.api.visualizationutils @ git+https://github.com/eea/eea.api.visualizationutils.git@master
 eea.genai.core==1.3
