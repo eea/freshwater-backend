@@ -1,6 +1,17 @@
 # Changelog
 
 
+## [6.1.7-5](https://github.com/eea/freshwater-backend/releases/tag/6.1.7-5) - 2026-12-22T19:09:39Z
+
+### Internal
+
+- chore: build and push amd64+arm64 images from Jenkins on one agent
+
+One docker agent for the whole job, no Rancher 1 upgrade stage, and the
+devel image (when DEVEL_IMAGE is set) pushed multi-arch as :latest.
+
+The GitHub Actions arm64 image workflow is removed: Jenkins builds both architectures. - [valentinab25 -  [`6f9c7b1`](https://github.com/eea/freshwater-backend/commit/6f9c7b129ef86ec256323958f865426e47534d41)]
+
 ## [6.1.7-4](https://github.com/eea/freshwater-backend/releases/tag/6.1.7-4) - 2026-12-18T00:47:50Z
 
 ### Dependency updates
