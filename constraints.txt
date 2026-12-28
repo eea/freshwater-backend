@@ -8,7 +8,7 @@ eea.plotly==2.5
 eea.api.visualizationutils @ git+https://github.com/eea/eea.api.visualizationutils.git@master
 eea.genai.core==1.4
 eea.genai.blocks==1.1
-eea.genai.summary==2.1
+eea.genai.summary==2.2
 mo-future==7.584.24095
 mo-imports==7.584.24095
 mo-parsing==8.650.24172
