@@ -1,6 +1,862 @@
 # Changelog
 
 
+## [6.1.7-8](https://github.com/eea/freshwater-backend/releases/tag/6.1.7-8) - 2026-12-25T01:16:57Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.7-5 ~ 6.1.7-6 
+
+##### eeacms/plone-backend:[6.1.7-6](https://github.com/eea/plone-backend/releases/tag/6.1.7-6)
+###### Dependency updates
+
+###### [pas.plugins.eea](https://pypi.org/project/pas.plugins.eea/#changelog): 1.7 ~ 1.8
+
+
+## [6.1.7-7](https://github.com/eea/freshwater-backend/releases/tag/6.1.7-7) - 2026-12-23T19:28:59Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.7-4 ~ 6.1.7-5 
+
+##### eeacms/plone-backend:[6.1.7-5](https://github.com/eea/plone-backend/releases/tag/6.1.7-5)
+###### Dependency updates
+
+###### [eea.api.controlpanel](https://github.com/eea/eea.api.controlpanel/releases): 1.4 ~ 1.5
+
+* Fix: Replace ``pkg_resources`` with ``importlib.metadata`` in ``@system``
+ endpoint for Python 3.13 / setuptools compatibility.
+ [avoinea]
+* Change: Bump ``betterleaks-action`` to ``v0.3.0``.
+ [avoinea]
+
+###### [eea.kitkat](https://github.com/eea/eea.kitkat/releases): 8.5 ~ 9.0
+
+* Breaking: Remove legacy captcha browser views and REST API endpoints and add
+ upgrade step to clean up legacy captcha registry records.
+ [jladage, avoinea]
+
+###### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 14.3 ~ 14.4
+
+* Bug fix: working copies of folderish content get a complete "Initial
+ version". Reverting a working copy to it no longer empties it and no longer
+ makes Apply fail with "Unauthorized" - refs #311249
+ [dobri1408]
+
+### Dependency updates
+
+##### [eea.api.dataconnector](https://github.com/eea/eea.api.dataconnector/releases): 14.0 ~ 15.0
+
+* Breaking: Move Flourish visualization browser views and FTI to ``eea.website.policy``.
+  [jladage, avoinea]
+
+##### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 14.3 ~ 14.4
+
+* Bug fix: working copies of folderish content get a complete "Initial
+  version". Reverting a working copy to it no longer empties it and no longer
+  makes Apply fail with "Unauthorized" - refs #311249
+  [dobri1408]
+
+
+## [6.1.7-6](https://github.com/eea/freshwater-backend/releases/tag/6.1.7-6) - 2026-12-23T02:13:09Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.7-3 ~ 6.1.7-4 
+
+##### eeacms/plone-backend:[6.1.7-4](https://github.com/eea/plone-backend/releases/tag/6.1.7-4)
+###### Internal
+
+- ci(betterleaks): use the shared EEA action and add a weekly history audit - [valentinab25 - [`a936721`](https://github.com/eea/plone-backend/commit/a9367219cf93758c8e87a1cc483427b1724c104f)]
+
+### Internal
+
+- ci(betterleaks): use the shared EEA action and add a weekly history audit - [valentinab25 -  [`df0c2b0`](https://github.com/eea/freshwater-backend/commit/df0c2b0b387438f8865b8cb79ea028474744b638)]
+
+## [6.1.7-5](https://github.com/eea/freshwater-backend/releases/tag/6.1.7-5) - 2026-12-22T19:09:39Z
+
+### Internal
+
+- chore: build and push amd64+arm64 images from Jenkins on one agent
+
+One docker agent for the whole job, no Rancher 1 upgrade stage, and the
+devel image (when DEVEL_IMAGE is set) pushed multi-arch as :latest.
+
+The GitHub Actions arm64 image workflow is removed: Jenkins builds both architectures. - [valentinab25 -  [`6f9c7b1`](https://github.com/eea/freshwater-backend/commit/6f9c7b129ef86ec256323958f865426e47534d41)]
+
+## [6.1.7-4](https://github.com/eea/freshwater-backend/releases/tag/6.1.7-4) - 2026-12-18T00:47:50Z
+
+### Dependency updates
+
+##### [eea.api.dataconnector](https://github.com/eea/eea.api.dataconnector/releases): 13.0 ~ 14.0
+
+* Fix: Move the ``eea-dataconnector-virtual-ids`` ZCML feature into
+  ``meta.zcml`` (included from ``configure.zcml``), reject non-dict/empty/
+  multi-statement parsed SQL with ``ValueError`` across connector execution
+  and distinct refresh, use unqualified column names on outer ``UNION``
+  ``WHERE`` filters, and warn on undeclared stored filters during distinct
+  refresh - refs #310349
+  [eea]
+* Fix: Match numeric cells against string candidates via canonical number text
+  in ``queryfilter`` (and format integral floats as integers in
+  ``distinct_column_values``), return empty results on CSV virtual pages when
+  the pinned ID column is absent, wrap ``GROUP BY``/``HAVING`` and guard empty
+  SQL in ``_build_distinct_sql``, apply stored non-ID filters during distinct
+  value queries, log dropped pinned-ID overrides, omit upstream endpoint URLs
+  from public ``BadGateway``/``GatewayTimeout`` messages, and declare the
+  ``eea-dataconnector-virtual-ids`` ZCML feature - refs #310349
+  [eea]
+* Feature: Merge stored ``data_query`` presets with request filters on virtual
+  containers and virtual pages (contexts with ``virtual_id_parameter``):
+  ``@connector-data`` endpoints drop the container's ID default while keeping
+  other stored presets, request filters add or replace by index except the
+  pinned virtual ID on virtual pages, and page expansions keep all stored
+  filters including the ID default. Note for IED: this changes stored-filter
+  handling on the ``facility`` virtual container while leaving non-virtual
+  connector pages unchanged - refs #310349
+  [eea]
+* Fix: Omit the empty ``data`` placeholder from unexpanded ``connector-data``
+  component responses (return ``@id``, ``path``, and ``payload`` only) so
+  ``volto-datablocks`` does not cache an empty result and suppress its own
+  fetch - refs #310349
+  [eea]
+* Fix: Pin the virtual page's own ``virtual_id_parameter`` row in canonical
+  ``data_query`` (dropping request filters for that index) for both Discodata
+  and CSV/file providers so callers can add filters without replacing or
+  removing the virtual ID - refs #310349
+  [eea]
+* Feature: Add public ``distinct_column_values`` helper in
+  ``eea.api.dataconnector.adapter`` to fetch paged distinct column values from
+  a connector's SQL reusing Discodata timeouts and circuit breakers -
+  refs #310349
+  [eea]
+* Feature: Treat a virtual container's ``virtual_id_parameter`` as an
+  implicitly declared parameter for SQL filtering and the ``@connector-data``
+  cache key (with explicit ``table*param`` declarations winning), and require
+  it on virtual pages while keeping it optional on the container itself -
+  refs #310349
+  [eea]
+* Fix: Allow-list ``@connector-data`` request parameters per provider type
+  (declared ``parameters``, ``p``, ``nrOfHits``, and conditional
+  ``db_version`` for Discodata; CSV header columns, ``p``, and ``nrOfHits``
+  for File/CSV) for execution, cache key, and echoed ``payload``, normalize
+  the cache key independently of the echoed payload, and log a one-time
+  warning per provider path and parameter name when a dropped Discodata name
+  matches a result column - refs #310348
+  [razvanMiu]
+* Change: Discodata providers with no declared ``parameters`` no longer
+  filter by URL or request-body names - refs #310348
+  [razvanMiu]
+* Change: An undeclared request name that matches a result column no longer
+  filters rows - refs #310348
+  [razvanMiu]
+* Fix: Typed ``name:float`` filters now apply, and parameter names containing
+  ``float`` are no longer mangled - refs #310348
+  [razvanMiu]
+* Fix: File/CSV providers now paginate from URL ``p`` and ``nrOfHits``
+  parameters - refs #310348
+  [razvanMiu]
+* Change: The echoed ``payload`` omits names that are not allowed, except
+  ``db_version`` which is always echoed (the client's valid value or
+  ``latest``), as before this release. Until ``eea/volto-datablocks#167``
+  ships, SSR preload misses (one extra POST per datablock, same backend cache
+  entry, no extra Discodata load) for visitors whose URL carries an unallowed
+  name and for blocks whose config form carries an undeclared name - refs
+  #310348
+  [razvanMiu]
+* Change: ``extra_conditions`` is no longer accepted from requests (no
+  released frontend sent it) - refs #310348
+  [razvanMiu]
+* Change: The connector's stored ``data_query`` (editor-saved filter) now also
+  applies on the classic ``@@provided_data`` table and the
+  ``@@download-provider-data`` xlsx export, so they match what the charts
+  show - refs #310348
+  [razvanMiu]
+* Fix: ``db_version`` is accepted only as a single identifier token (letters,
+  digits, underscore); non-string, repeated, and other invalid values no
+  longer answer 500 and fall back to ``latest`` - refs #310348
+  [razvanMiu]
+* Fix: Discodata requests use a 5.0s connect and 30.0s read timeout, tuned by
+  ``DISCODATA_CONNECT_TIMEOUT``, ``DISCODATA_READ_TIMEOUT`` and
+  ``DISCODATA_TIMEOUT``; failures answer 502 and timeouts answer 504 instead
+  of returning empty data - refs #310184
+  [razvanMiu]
+* Fix: A SQL error answered with ``{"errors": ...}`` is logged as a warning and
+  cached as empty results - refs #310184
+  [razvanMiu]
+* Change: provider ``results`` is always an object keyed by column and ``{}``
+  when empty - refs #310184
+  [razvanMiu]
+* Fix: Discodata transport failures and HTTP 5xx answers open a per-endpoint or
+  per-statement circuit breaker for 15.0 seconds, tuned by
+  ``DISCODATA_CIRCUIT_COOLDOWN`` (``0`` disables them), so one slow statement
+  cannot exhaust every connector - refs #310184
+  [razvanMiu]
+
+
+## [6.1.7-3](https://github.com/eea/freshwater-backend/releases/tag/6.1.7-3) - 2026-12-17T01:17:03Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.7-2 ~ 6.1.7-3 
+
+##### eeacms/plone-backend:[6.1.7-3](https://github.com/eea/plone-backend/releases/tag/6.1.7-3)
+###### Internal
+
+- chore: build and push amd64+arm64 images from Jenkins
+
+Jenkins builds with buildx, tests the amd64 image, then pushes one
+multi-arch tag (latest on master, the git tag on tags) reusing the
+tested amd64 layers. The GitHub Actions arm64 workflow is removed. - [valentinab25 - [`141d9a2`](https://github.com/eea/plone-backend/commit/141d9a2b8273bce1ceb6ea222324c4a3176e05c1)]
+- chore: drop QEMU install from Jenkinsfile, the agent registers it - [valentinab25 - [`63ad1a3`](https://github.com/eea/plone-backend/commit/63ad1a3a149ceb2ccc5f9503c808575405933b58)]
+
+
+## [6.1.7-2](https://github.com/eea/freshwater-backend/releases/tag/6.1.7-2) - 2026-12-16T10:00:03Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.7-1 ~ 6.1.7-2 
+
+##### eeacms/plone-backend:[6.1.7-2](https://github.com/eea/plone-backend/releases/tag/6.1.7-2)
+###### Internal
+
+- chore(docker): disable runtime zope.i18n .mo compilation for read-only rootfs (#15) - [Alin Voinea - [`292b5cc`](https://github.com/eea/plone-backend/commit/292b5ccf57fd36842edc2e52883dfade80b16452)]
+
+
+## [6.1.7-1](https://github.com/eea/freshwater-backend/releases/tag/6.1.7-1) - 2026-12-15T16:04:56Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.6-3 ~ 6.1.7-1 
+
+##### eeacms/plone-backend:[6.1.7-1](https://github.com/eea/plone-backend/releases/tag/6.1.7-1)
+###### Plone
+
+###### Upgrade 6.1.6 ~ 6.1.7 
+
+* Plone [6.1.7](https://plone.org/download/releases/6.1.7)
+
+###### Internal
+
+- Upgrade Plone backend to 6.1.7
+
+Base image plone/plone-backend:6.1.7, fixing the 20261215 security
+advisories. Verified on the built image: Products.CMFPlone 6.1.7,
+Products.CMFEditions 4.0.8, Products.CMFDiffTool 4.0.6, AccessControl 7.9.
+
+Full container test suite: 11/11 passed on the built image. - [Alin Voinea - [`8be5647`](https://github.com/eea/plone-backend/commit/8be5647b877122a3cb9646e60c710f04e9b49546)]
+
+### Dependency updates
+
+#### Removed packages
+
+##### [eea.api.visualizationutils](https://pypi.org/project/eea.api.visualizationutils/#changelog): 1.4
+
+##### [freshwater.content](https://pypi.org/project/freshwater.content/#changelog): 5.2
+
+### Internal
+
+- Change package sources to GitHub links
+
+Updated package sources to use GitHub links for freshwater.content and visualizationutils. - [Laszlo Cseh -  [`ee63818`](https://github.com/eea/freshwater-backend/commit/ee638185aba4834efd9b3ff213a09be5185c6414)]
+
+## [6.1.6-6](https://github.com/eea/freshwater-backend/releases/tag/6.1.6-6) - 2026-12-15T14:38:41Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.6-2 ~ 6.1.6-3 
+
+##### eeacms/plone-backend:[6.1.6-3](https://github.com/eea/plone-backend/releases/tag/6.1.6-3)
+###### Internal
+
+- ci(jenkins): build, test and push plone-backend image to Docker Hub from Jenkins
+
+On master push eeacms/plone-backend:latest, on tag builds push the git tag,
+only after the tests pass. - [valentinab25 - [`627f99c`](https://github.com/eea/plone-backend/commit/627f99c9670813c5c7da9e77f9cd34de414d2a02)]
+
+### Internal
+
+- ci(jenkins): build, test and push freshwater-backend image to Docker Hub from Jenkins
+
+On master push eeacms/freshwater-backend:latest, on tag builds push the git tag,
+only after the tests pass. - [valentinab25 -  [`c770e56`](https://github.com/eea/freshwater-backend/commit/c770e5681768965a9742dc60802a0c3a09028730)]
+- ci(jenkins): build and push freshwater-backend-devel image from Jenkins
+
+On master, right after eeacms/freshwater-backend:latest is pushed and while it is
+still on the node, build develop/ and push eeacms/freshwater-backend-devel:latest. - [valentinab25 -  [`a8e6b43`](https://github.com/eea/freshwater-backend/commit/a8e6b43f1560693dc9b96836d63cca950ea7a72c)]
+- fix(develop): build devel image from eeacms/freshwater-backend:latest
+
+It was pinned to eeacms/plone-backend:6.1.3-13, so the devel image
+missed the freshwater add-ons and an up-to-date Plone. - [valentinab25 -  [`ff71e57`](https://github.com/eea/freshwater-backend/commit/ff71e57d612576569ea477fbd979dab0b627a5df)]
+
+## [6.1.6-5](https://github.com/eea/freshwater-backend/releases/tag/6.1.6-5) - 2026-12-09T13:58:25Z
+
+### Internal
+
+- chore: add release_docker.yml - [Laszlo Cseh -  [`020df81`](https://github.com/eea/freshwater-backend/commit/020df8115da9182822247cbf8bb5938b61e6ae47)]
+
+## [6.1.6-4](https://github.com/eea/freshwater-backend/releases/tag/6.1.6-4) - 2026-11-12T00:34:06Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.6-1 ~ 6.1.6-2 
+
+##### eeacms/plone-backend:[6.1.6-2](https://github.com/eea/plone-backend/releases/tag/6.1.6-2)
+###### Dependency updates
+
+###### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 14.2 ~ 14.3
+
+* Change: Support composed image metadata and alt provenance in image blocks - refs #305021
+ [razvanMiu]
+
+
+## [6.1.6-1](https://github.com/eea/freshwater-backend/releases/tag/6.1.6-1) - 2026-11-10T20:11:12Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.5-1 ~ 6.1.6-1 
+
+##### eeacms/plone-backend:[6.1.6-1](https://github.com/eea/plone-backend/releases/tag/6.1.6-1)
+###### Plone
+
+###### Upgrade 6.1.5 ~ 6.1.6 
+
+* Plone [6.1.6](https://plone.org/download/releases/6.1.6)
+
+###### Internal
+
+- Upgrade Plone backend to 6.1.6
+
+Base image plone/plone-backend:6.1.6, fixing the 20261110 remote code
+execution advisory. Verified on the built image: Products.CMFPlone 6.1.6,
+Products.CMFEditions 4.0.7, Products.MimetypesRegistry 3.0.2,
+plone.batching 2.0.8, plone.restapi 9.15.8 -- the versions named in the
+advisory -- plus AccessControl 7.3 -> 7.7 and RestrictedPython 8.3 -> 9.0,
+whose guarded_sorted/guarded_tuple/guarded_bytes keep bytes/sorted/tuple/zip
+available to restricted code.
+
+No conflicts between constraints.txt and the 6.1.6 dist constraints.
+Full container test suite: 11/11 passed on the built image.
+
+Held back on purpose:
+- collective.taxonomy==3.1.8dev1 (collective/collective.taxonomy#172 open) - [Alin Voinea - [`3134e39`](https://github.com/eea/plone-backend/commit/3134e39fd2f1e59a0f9b56c1f5484485cd619f50)]
+
+
+## [6.1.5-1](https://github.com/eea/freshwater-backend/releases/tag/6.1.5-1) - 2026-10-30T11:46:48Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-24 ~ 6.1.5-1 
+
+##### eeacms/plone-backend:[6.1.5-1](https://github.com/eea/plone-backend/releases/tag/6.1.5-1)
+###### Plone
+
+###### Upgrade 6.1.4 ~ 6.1.5 
+
+* Plone [6.1.5](https://plone.org/download/releases/6.1.5)
+
+###### Dependency updates
+
+###### [collective.exportimport](https://pypi.org/project/collective.exportimport/#changelog): 1.15 ~ 1.16
+
+###### [dnspython](https://pypi.org/project/dnspython/#changelog): 2.8.0 ~ 2.9.1
+
+###### [eventlet](https://pypi.org/project/eventlet/#changelog): 0.41.0 ~ 0.41.3
+
+###### [greenlet](https://pypi.org/project/greenlet/#changelog): 3.5.0 ~ 3.5.6
+
+###### [ijson](https://pypi.org/project/ijson/#changelog): 3.5.0 ~ 3.6.0
+
+###### [pyasn1](https://pypi.org/project/pyasn1/#changelog): 0.6.3 ~ 0.6.5
+
+###### [python-ldap](https://pypi.org/project/python-ldap/#changelog): 3.4.5 ~ 3.4.8
+
+###### [requests-futures](https://pypi.org/project/requests-futures/#changelog): 1.0.2 ~ 1.1.0
+
+###### [sentry-sdk](https://pypi.org/project/sentry-sdk/#changelog): 2.58.0 ~ 2.73.0
+
+###### Internal
+
+- Upgrade Plone backend to 6.1.5 (#14)
+
+* Upgrade Plone backend to 6.1.5
+
+Base image plone/plone-backend:6.1.5 (last maintenance release of the 6.1 series).
+
+Drop the explicit Products.isurlinportal==3.1.0 install: Plone 6.1.5 already
+ships 3.1.0 (verified on the built image), so the security fix from the
+20260302 advisory now comes from the base image.
+
+* Upgrade picked pins
+
+Patch/minor bumps within the same major:
+python-ldap 3.4.5 -> 3.4.8, collective.exportimport 1.15 -> 1.16,
+amqp 5.3.1 -> 5.4.1, dnspython 2.8.0 -> 2.9.1, eventlet 0.41.0 -> 0.41.3,
+greenlet 3.5.0 -> 3.5.6, ijson 3.5.0 -> 3.6.0, pyasn1 0.6.3 -> 0.6.5,
+requests-futures 1.0.2 -> 1.1.0, sentry-sdk 2.58.0 -> 2.73.0.
+
+Held back on purpose:
+- elasticsearch 8.x / elastic-transport 8.x (9.x requires an ES 9 server)
+- yafowil stack 4.x (must be upgraded together with pas.plugins.*)
+- collective.taxonomy==3.1.8dev1 (collective/collective.taxonomy#172 still open) - [Alin Voinea - [`d2f7142`](https://github.com/eea/plone-backend/commit/d2f71424773f0fc57d1e42a25df7c26e4a40536b)]
+
+
+## [6.1.4-56](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-56) - 2026-10-30T00:35:48Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-23 ~ 6.1.4-24 
+
+##### eeacms/plone-backend:[6.1.4-24](https://github.com/eea/plone-backend/releases/tag/6.1.4-24)
+###### Dependency updates
+
+###### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 14.1 ~ 14.2
+
+* Feature: enrich serialized internal Image blocks with the permission-safe
+ live Image title, lazily classify legacy alt provenance, and remove the
+ transient title again during deserialization (issue #305021).
+ [razvanMiu]
+
+### Dependency updates
+
+##### [eea.genai.core](https://github.com/eea/eea.genai.core/releases): 1.2 ~ 1.3
+
+* Change: Multimodal enrichers, extensible settings sections, and SSR feature flags
+  [razvanMiu]
+* Feature: packages can contribute settings sections to both GenAI
+  controlpanels through named ``IGenAISettingsSection`` utilities, without
+  introducing package-specific dependencies into core.
+* Feature: expose explicitly allowlisted feature flags through public
+  ``GET @genai-settings`` for frontend SSR. Administrative configuration is
+  not included in this response.
+* Fix: cap ``fastmcp<4`` and ``mcp<2`` — pydantic-ai 1.107.0 is
+  incompatible with the mcp SDK 2.x (``mcp.shared.context.RequestContext``
+  was removed) and its unpinned ``fastmcp>=3.3.0`` requirement drifted to
+  fastmcp 4.x -> mcp 2.x, breaking the ``pydantic_ai.mcp`` import on fresh
+  installs (issue #305021)
+* Feature: multimodal prompts — enrichers can now contribute non-text
+  content parts (e.g. pydantic_ai ``ImageUrl``) to the agent's user
+  prompt via ``Enricher.content_parts()`` (issue #305021)
+* Feature: agents can opt in to AI-generated summary markers via the
+  ``summary_markers`` config key (issue #305021)
+* Feature: agents can cap summary length via the ``max_summary_length``
+  config key — generation is retried once when the model overshoots
+  (consumed by eea.genai.summary.generate) (issue #305021)
+  [razvanMiu refs #305021]
+
+##### [eea.genai.summary](https://github.com/eea/eea.genai.summary/releases): 1.0 ~ 2.1
+
+* Feature: contribute Image AI settings to the shared GenAI controlpanel:
+  disabled by default, shared title/alt maximum of 64 characters, and
+  description maximum of 500 characters. Both global and Image switches
+  must permit generation.
+  [razvanMiu refs #305021]
+* Feature: apply configured character limits to Image generation prompts
+  and validated responses; retry oversized output once, then fail without
+  truncation.
+  [razvanMiu refs #305021]
+* Upgrade: profile 1.0 to 2.0 installs the Image AI registry records only,
+  preserving existing settings without purging records or importing dependencies.
+  No core upgrade or legacy Image behavior cleanup is included.
+  [razvanMiu refs #305021]
+* Feature: add stateless ``@image-metadata`` and ``@image-alt`` services.
+  The first analyses unpersisted upload bytes and returns validated title and
+  description before ordinary Image creation; the second returns a validated,
+  non-persisting alt suggestion for an existing Image.
+  [razvanMiu refs #305021]
+* Security: transient image analysis validates base64, media type, decoded
+  size, dimensions, total pixels, MIME/content agreement, and Pillow
+  decompression-bomb signals before model invocation. Invalid transient input
+  fails closed and unverified original bytes are never sent to the provider.
+  [razvanMiu refs #305021]
+* Feature: dedicated structured-output ``image_metadata`` and ``image_alt``
+  agents return plain marker-free values with bounded lengths and controlled
+  output language.
+  [razvanMiu refs #305021]
+* Change: remove the undeployed Image creation subscriber, Image-specific
+  ``llm_summary`` agent coupling, and ``llm_summary`` portal-catalog metadata
+  column. Generic behavior-driven summaries remain unchanged for content that
+  explicitly provides ``ILLMSummary``.
+  [razvanMiu refs #305021]
+* Fix: ``@llm-summary-batch`` commits each object individually, validates
+  limit/offset, reports detailed status/counts, and isolates per-object
+  failures.
+  [razvanMiu refs #305021]
+* Fix: ``@llm-summary`` and ``@llm-summary-batch`` requests are exempt from
+  plone.protect CSRF checks in line with plone.restapi content services.
+* Add a handler-only uninstall profile so the add-on can be uninstalled without
+  a missing-profile warning.
+  [razvanMiu refs #305021]
+
+##### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 14.1 ~ 14.2
+
+* Feature: enrich serialized internal Image blocks with the permission-safe
+  live Image title, lazily classify legacy alt provenance, and remove the
+  transient title again during deserialization (issue #305021).
+  [razvanMiu]
+
+
+## [6.1.4-55](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-55) - 2026-10-02T00:55:56Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-22 ~ 6.1.4-23 
+
+##### eeacms/plone-backend:[6.1.4-23](https://github.com/eea/plone-backend/releases/tag/6.1.4-23)
+###### Dependency updates
+
+###### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 14.0 ~ 14.1
+
+* Change: Add children sort_order and sort_on for given portal_types to sort
+ [nileshgulia1]
+
+### Dependency updates
+
+##### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 14.0 ~ 14.1
+
+* Change: Add children sort_order and sort_on for given portal_types to sort
+  [nileshgulia1]
+
+
+## [6.1.4-54](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-54) - 2026-10-01T00:31:13Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-21 ~ 6.1.4-22 
+
+##### eeacms/plone-backend:[6.1.4-22](https://github.com/eea/plone-backend/releases/tag/6.1.4-22)
+###### Dependency updates
+
+###### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 13.9 ~ 14.0
+
+* Change: Revert to no subsite logo behavior, not needed 
+ [tedw87]
+
+### Dependency updates
+
+##### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 13.9 ~ 14.0
+
+* Change: Revert to no subsite logo behavior, not needed 
+  [tedw87]
+
+
+## [6.1.4-53](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-53) - 2026-09-29T23:56:31Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-20 ~ 6.1.4-21 
+
+##### eeacms/plone-backend:[6.1.4-21](https://github.com/eea/plone-backend/releases/tag/6.1.4-21)
+###### Dependency updates
+
+###### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 13.8 ~ 13.9
+
+* Change: Release - Restore subsite expansion adapter for subsite_logo_main
+ [tedw87]
+
+### Dependency updates
+
+##### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 13.8 ~ 13.9
+
+* Change: Release - Restore subsite expansion adapter for subsite_logo_main
+  [tedw87]
+
+
+## [6.1.4-52](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-52) - 2026-09-26T01:16:28Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-19 ~ 6.1.4-20 
+
+##### eeacms/plone-backend:[6.1.4-20](https://github.com/eea/plone-backend/releases/tag/6.1.4-20)
+###### Dependency updates
+
+###### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 13.7 ~ 13.8
+
+* Change: Add Subsite Behaviour, Expose main logo setting in Subsite REST response
+ [tedw87]
+* Feature: Add support for sort_on and sort_order through portal_actions
+ [nileshgulia1]
+
+### Dependency updates
+
+##### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 13.7 ~ 13.8
+
+* Change: Add Subsite Behaviour, Expose main logo setting in Subsite REST response
+  [tedw87]
+* Feature: Add support for sort_on and sort_order through portal_actions
+  [nileshgulia1]
+
+
+## [6.1.4-51](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-51) - 2026-09-18T23:42:40Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-18 ~ 6.1.4-19 
+
+##### eeacms/plone-backend:[6.1.4-19](https://github.com/eea/plone-backend/releases/tag/6.1.4-19)
+###### Dependency updates
+
+###### [eea.coremetadata](https://github.com/eea/eea.coremetadata/releases): 6.4 ~ 6.5
+
+* Fix: Load Publication type values in listing block selection criteria.
+ Include an upgrade step to enable vocabulary fetching on existing sites.
+ [refs #305522]
+
+### Dependency updates
+
+##### [eea.coremetadata](https://github.com/eea/eea.coremetadata/releases): 6.4 ~ 6.5
+
+* Fix: Load Publication type values in listing block selection criteria.
+  Include an upgrade step to enable vocabulary fetching on existing sites.
+  [refs #305522]
+
+
+## [6.1.4-49](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-49) - 2026-08-20T00:40:14Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-17 ~ 6.1.4-18 
+
+##### eeacms/plone-backend:[6.1.4-18](https://github.com/eea/plone-backend/releases/tag/6.1.4-18)
+###### Dependency updates
+
+###### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 13.6 ~ 13.7
+
+* Fix: Apply ``CACHE_TTL`` consistently to the RAM fallback as well as Redis
+ and Memcached.
+ [razvanMiu]
+
+### Dependency updates
+
+##### [eea.api.dataconnector](https://github.com/eea/eea.api.dataconnector/releases): 12.9 ~ 13.0
+
+* Fix: Invalidate memoized connector data when provider content changes; TTL
+  continues to bound staleness of external data sources.
+  [razvanMiu]
+* Fix: normalize empty connector-data responses and validate virtual-page
+  preload envelopes.
+  [razvanMiu]
+* Change: document connector payload as public SSR request identity metadata.
+  [razvanMiu]
+* Change: Move the global ``plone.memoize`` cache policy to
+  ``eea.volto.policy``.
+  [razvanMiu]
+
+
+## [6.1.4-47](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-47) - 2026-08-08T23:43:13Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-15 ~ 6.1.4-16 
+
+##### eeacms/plone-backend:[6.1.4-16](https://github.com/eea/plone-backend/releases/tag/6.1.4-16)
+###### Internal
+
+- fix: arm64 image builds on github actions - [Alin Voinea - [`35cd2ff`](https://github.com/eea/plone-backend/commit/35cd2ff11bafcc6b19b5fb2425903f94acbee89b)]
+
+
+## [6.1.4-46](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-46) - 2026-08-07T10:50:37Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-14 ~ 6.1.4-15 
+
+##### eeacms/plone-backend:[6.1.4-15](https://github.com/eea/plone-backend/releases/tag/6.1.4-15)
+###### Dependency updates
+
+###### [eea.coremetadata](https://github.com/eea/eea.coremetadata/releases): 6.3 ~ 6.4
+
+* Change: Release
+ [dobri1408]
+
+### Dependency updates
+
+##### [eea.coremetadata](https://github.com/eea/eea.coremetadata/releases): 6.3 ~ 6.4
+
+* Change: Release
+  [dobri1408]
+
+
+## [6.1.4-45](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-45) - 2026-08-06T01:21:44Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-13 ~ 6.1.4-14 
+
+##### eeacms/plone-backend:[6.1.4-14](https://github.com/eea/plone-backend/releases/tag/6.1.4-14)
+###### Dependency updates
+
+###### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 13.3 ~ 13.4
+
+* Fix: Override ``@@download`` view to return 404 instead of TypeError (500)
+ when the content type has no primary file field.
+ [avoinea - refs #306552]
+
+### Dependency updates
+
+##### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 13.3 ~ 13.4
+
+* Fix: Override ``@@download`` view to return 404 instead of TypeError (500)
+  when the content type has no primary file field.
+  [avoinea - refs #306552]
+
+
+## [6.1.4-44](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-44) - 2026-07-29T23:39:41Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-12 ~ 6.1.4-13 
+
+##### eeacms/plone-backend:[6.1.4-13](https://github.com/eea/plone-backend/releases/tag/6.1.4-13)
+###### Dependency updates
+
+###### [eea.coremetadata](https://github.com/eea/eea.coremetadata/releases): 6.2 ~ 6.3
+
+* Change: Fix publication_type taxonomy vocabulary - refs #305522
+ [avoinea]
+
+### Dependency updates
+
+##### [eea.coremetadata](https://github.com/eea/eea.coremetadata/releases): 6.2 ~ 6.3
+
+* Change: Fix publication_type taxonomy vocabulary - refs #305522
+  [avoinea]
+
+
+## [6.1.4-43](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-43) - 2026-07-14T23:59:00Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-11 ~ 6.1.4-12 
+
+##### eeacms/plone-backend:[6.1.4-12](https://github.com/eea/plone-backend/releases/tag/6.1.4-12)
+###### Dependency updates
+
+###### [eea.coremetadata](https://github.com/eea/eea.coremetadata/releases): 6.1 ~ 6.2
+
+* Change: Replace the generated Publication type taxonomy field with the
+ dedicated ``publication_type`` behavior and migrate its catalog and
+ search configuration.
+ [dobri1408]
+
+### Dependency updates
+
+##### [eea.coremetadata](https://github.com/eea/eea.coremetadata/releases): 6.1 ~ 6.2
+
+* Change: Replace the generated Publication type taxonomy field with the
+  dedicated ``publication_type`` behavior and migrate its catalog and
+  search configuration.
+  [dobri1408]
+
+### Internal
+
+- fix: Add betterleaks github action - refs #304517 - [dobri1408 -  [`5e9bd08`](https://github.com/eea/freshwater-backend/commit/5e9bd087aa3b35fa015091f225dd65a3b3ec2c0e)]
+
+## [6.1.4-42](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-42) - 2026-07-14T00:42:39Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-10 ~ 6.1.4-11 
+
+##### eeacms/plone-backend:[6.1.4-11](https://github.com/eea/plone-backend/releases/tag/6.1.4-11)
+###### Dependency updates
+
+###### [eea.api.controlpanel](https://github.com/eea/eea.api.controlpanel/releases): 1.3 ~ 1.4
+
+* Change: fix: SonarQube report - refs #305404
+ [avoinea]
+
+###### [eea.api.glossary](https://pypi.org/project/eea.api.glossary/#changelog): 1.6 ~ 1.7
+
+###### [eea.api.layout](https://github.com/eea/eea.api.layout/releases): 3.4 ~ 3.5
+
+* Change: fix: SonarQube report - refs #305404
+ [avoinea]
+
+###### [eea.banner](https://github.com/eea/eea.banner/releases): 1.7 ~ 1.8
+
+* Change: fix: SonarQube report - refs #305404
+ [avoinea]
+
+###### [eea.coremetadata](https://github.com/eea/eea.coremetadata/releases): 6.0 ~ 6.1
+
+* Feature: Add the Publication type taxonomy, search configuration,
+ content-type behavior activation and CSV content migration report.
+ [refs #305522]
+
+###### [eea.geolocation](https://github.com/eea/eea.geolocation/releases): 4.0 ~ 4.1
+
+* Change: fix: SonarQube report - refs #305404
+ [avoinea]
+
+###### [eea.kitkat](https://github.com/eea/eea.kitkat/releases): 8.4 ~ 8.5
+
+* Change: fix: SonarQube report - refs #305404
+ [avoinea]
+
+###### [eea.schema.slate](https://github.com/eea/eea.schema.slate/releases): 1.3 ~ 1.4
+
+* Change: fix: SonarQube report - refs #305404
+ [avoinea]
+
+###### [eea.sentry](https://github.com/eea/eea.sentry/releases): 3.1 ~ 3.2
+
+* Change: fix: SonarQube report - refs #305404
+ [avoinea]
+
+###### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 13.2 ~ 13.3
+
+* Change: fix: SonarQube report - refs #305404
+ [avoinea]
+
+###### [eea.zotero](https://github.com/eea/eea.zotero/releases): 1.5 ~ 1.6
+
+* Change: fix: SonarQube report - refs #305404
+ [avoinea]
+
+### Dependency updates
+
+##### [eea.api.dataconnector](https://github.com/eea/eea.api.dataconnector/releases): 12.8 ~ 12.9
+
+* Change: fix: SonarQube report - refs #305404
+  [avoinea]
+
+##### [eea.api.glossary](https://pypi.org/project/eea.api.glossary/#changelog): 1.6 ~ 1.7
+
+##### [eea.coremetadata](https://github.com/eea/eea.coremetadata/releases): 6.0 ~ 6.1
+
+* Feature: Add the Publication type taxonomy, search configuration,
+  content-type behavior activation and CSV content migration report.
+  [refs #305522]
+
+##### [eea.plotly](https://github.com/eea/eea.plotly/releases): 2.4 ~ 2.5
+
+* Change: fix: SonarQube report - refs #305404
+  [avoinea]
+
+##### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 13.2 ~ 13.3
+
+* Change: fix: SonarQube report - refs #305404
+  [avoinea]
+
+
+## [6.1.4-41](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-41) - 2026-07-11T23:40:07Z
+
+### Plone
+
+#### Upgrade [eeacms/plone-backend](https://github.com/eea/plone-backend): 6.1.4-9 ~ 6.1.4-10 
+
+##### eeacms/plone-backend:[6.1.4-10](https://github.com/eea/plone-backend/releases/tag/6.1.4-10)
+###### Dependency updates
+
+###### [eea.volto.policy](https://github.com/eea/eea.volto.policy/releases): 13.1 ~ 13.2
+
+* Fix: Delegate to collective.exportimport's image serializers when one of its
+ export markers is present on the request.
+ [claudiaifrim - refs #304938]
+
+
 ## [6.1.4-38](https://github.com/eea/freshwater-backend/releases/tag/6.1.4-38) - 2026-07-07T13:53:04Z
 
 ### Plone
