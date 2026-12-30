@@ -1,6 +1,36 @@
 # Changelog
 
 
+## [6.1.7-9](https://github.com/eea/freshwater-backend/releases/tag/6.1.7-9) - 2026-12-30T01:14:56Z
+
+### Dependency updates
+
+##### [eea.genai.blocks](https://github.com/eea/eea.genai.blocks/releases): 1.0 ~ 1.1
+
+* Feature: contribute a block AI toggle to the shared GenAI controlpanel and
+  expose the generation-capable block types from the registered block
+  knowledge, so the editor offers AI only where the backend supports it.
+* Change: refuse ``@llm-generate-blocks`` and ``@llm-rewrite-blocks`` with 403
+  when the GenAI master switch or the block toggle is off, instead of failing
+  with 500 inside the agent.
+* Change: block AI is enabled by default once the add-on is installed, which is
+  the act that opts in; the toggle defaults to off while the profile records
+  are missing, and the global GenAI switch still gates every call.
+* Add: uninstall profile removing the block AI registry record.
+
+##### [eea.genai.core](https://github.com/eea/eea.genai.core/releases): 1.3 ~ 1.4
+
+* Change: Skip GenAI settings sections whose registry records are missing
+  [razvanMiu]
+
+##### [eea.genai.summary](https://github.com/eea/eea.genai.summary/releases): 2.1 ~ 2.2
+
+* Change: refuse ``@llm-summary`` and ``@llm-summary-batch`` with 403 when the
+  GenAI master switch is off, instead of failing with 500 inside the agent.
+* Fix: ``@llm-summary`` honours the per-content ``allow_llm_summary`` opt-out;
+  it was only applied by the batch endpoint.
+
+
 ## [6.1.7-8](https://github.com/eea/freshwater-backend/releases/tag/6.1.7-8) - 2026-12-25T01:16:57Z
 
 ### Plone
